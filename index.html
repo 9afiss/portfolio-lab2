@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page setup -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nafis Abdullah Chowdhury | Accounting Student and Cricketer</title>
+  <meta name="description" content="Nafis Abdullah Chowdhury: accounting student at Pacific State University, fast-bowling all-rounder and speaker of four languages.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23A3262A'/><path d='M20 18 Q50 50 20 82 M80 18 Q50 50 80 82' stroke='white' stroke-width='4' fill='none' stroke-dasharray='6 5'/></svg>">
+
+  <!-- Fonts from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+  <!-- Lab 2: the styles now live in their own file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation bar that stays at the top -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">Nafis A. Chowdhury</a>
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#cricket">Cricket</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#goals">Goals</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero section styled like a cricket scoreboard -->
+    <section class="scoreboard" aria-label="Introduction">
+      <div class="scoreboard-inner">
+        <h1><span>Nafis</span> <span>Abdullah</span> <span>Chowdhury</span></h1>
+
+        <!-- The words in this line change every few seconds (see script.js) -->
+        <p class="role-line">
+          <span class="visually-hidden">Accounting student, fast-bowling all-rounder, speaker of four languages and future CPA.</span>
+          <span id="rotating-role" aria-hidden="true">Accounting student</span>
+        </p>
+        <p class="tagline">Pace on the pitch. Precision in the numbers.</p>
+
+        <!-- Score slots: the numbers count up when the page loads -->
+        <ul class="slots">
+          <li class="slot"><span class="slot-value" data-count="4">4</span><span class="slot-label">Languages spoken</span></li>
+          <li class="slot"><span class="slot-value" data-count="7">7</span><span class="slot-label">Sports played</span></li>
+          <li class="slot"><span class="slot-value" data-count="4" data-suffix="+">4+</span><span class="slot-label">Cricket teams</span></li>
+        </ul>
+
+        <div class="buttons">
+          <a class="button button-solid" href="#about">Read about me</a>
+          <a class="button button-outline" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About me -->
+    <section class="section" id="about">
+      <div class="section-inner">
+        <h2>About me</h2>
+        <div class="section-body">
+          <p class="lead">I'm Nafis Abdullah Chowdhury, an accounting student at Pacific State University and a competitive cricketer in California.</p>
+          <p>In the classroom, I'm building a strong foundation in how businesses record, report and understand their money. Accounting suits the way I think: it rewards accuracy, discipline and attention to detail.</p>
+          <p>Outside the classroom, I'm a fast-bowling all-rounder and have played for teams including Rising Stars, Bengal Gladiators, SoCal Sultans and Striker USA. I also play football, badminton, table tennis, pool, snooker and archery. Sport has taught me teamwork, focus and how to stay calm under pressure.</p>
+          <p>I'm a confident communicator who speaks Bengali, English, Hindi and Urdu, and I enjoy presenting ideas with energy and clarity. In my free time, I like to read.</p>
+
+          <!-- Language switcher: click a button to change the greeting (see script.js) -->
+          <div class="greeting">
+            <h3>Say hello in my languages</h3>
+            <div class="greeting-buttons" role="group" aria-label="Choose a language">
+              <button class="lang-button" type="button" data-lang="en" aria-pressed="true">English</button>
+              <button class="lang-button" type="button" data-lang="bn" aria-pressed="false">Bengali</button>
+              <button class="lang-button" type="button" data-lang="hi" aria-pressed="false">Hindi</button>
+              <button class="lang-button" type="button" data-lang="ur" aria-pressed="false">Urdu</button>
+            </div>
+            <p class="greeting-text" id="greeting-text" lang="en" aria-live="polite">Hi, I'm Nafis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section" id="education">
+      <div class="section-inner">
+        <h2>Education</h2>
+        <div class="section-body">
+          <dl class="ledger">
+            <div class="ledger-row">
+              <dt>Pacific State University</dt>
+              <dd>Bachelor's degree in Accounting</dd>
+              <dd class="tag">In progress</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>STEM205: Introduction to Programming</dt>
+              <dd>Learning HTML, CSS and JavaScript, and how to publish websites with GitHub Pages. This website is my Lab 2 project for the course.</dd>
+              <dd class="tag">Current</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills, laid out like rows in an accounting ledger -->
+    <section class="section" id="skills">
+      <div class="section-inner">
+        <h2>Skills</h2>
+        <div class="section-body">
+          <h3 class="ledger-title">People skills</h3>
+          <dl class="ledger">
+            <div class="ledger-row">
+              <dt>Communication</dt>
+              <dd>Speaks with confidence and clarity, one-on-one or in a group.</dd>
+              <dd class="tag">Strong</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Presenting</dt>
+              <dd>Presents ideas with enthusiasm and keeps an audience engaged.</dd>
+              <dd class="tag">Strong</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Languages</dt>
+              <dd>Bengali, English, Hindi and Urdu, which makes it easy to connect with people from different backgrounds.</dd>
+              <dd class="tag">Strong</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Teamwork</dt>
+              <dd>Learned on the field, where every result depends on the whole team.</dd>
+              <dd class="tag">Strong</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Working under pressure</dt>
+              <dd>Competitive cricket has trained me to stay focused when the stakes are high.</dd>
+              <dd class="tag">Strong</dd>
+            </div>
+          </dl>
+
+          <h3 class="ledger-title">Technical skills</h3>
+          <dl class="ledger">
+            <div class="ledger-row">
+              <dt>Accounting</dt>
+              <dd>Recording, reporting and analyzing financial information.</dd>
+              <dd class="tag tag-learning">Studying</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>HTML</dt>
+              <dd>Structuring the content of web pages: headings, lists, links and forms.</dd>
+              <dd class="tag tag-learning">Learning</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>CSS</dt>
+              <dd>Colors, fonts and layouts that work on both phones and computers.</dd>
+              <dd class="tag tag-learning">Learning</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>JavaScript</dt>
+              <dd>Making pages interactive, like the language switcher and contact form on this site.</dd>
+              <dd class="tag tag-learning">Learning</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>GitHub</dt>
+              <dd>Storing code online and publishing websites with GitHub Pages.</dd>
+              <dd class="tag tag-learning">Learning</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cricket: a dark green section like the scoreboard -->
+    <section class="section section-dark" id="cricket">
+      <div class="section-inner">
+        <div>
+          <h2>Cricket</h2>
+          <p class="role">Fast-bowling all-rounder</p>
+        </div>
+        <div class="cricket-body">
+          <div class="cricket-text">
+            <p>Cricket is my main sport and I play it at a competitive level. As a fast-bowling all-rounder, my job is to take wickets with pace and add runs with the bat when the team needs them.</p>
+            <p class="callout">Known as the fastest bowler in California's Bengali cricket community.</p>
+          </div>
+          <div class="team-sheet">
+            <h3>Teams I've played for</h3>
+            <ul>
+              <li>Rising Stars</li>
+              <li>Bengal Gladiators</li>
+              <li>SoCal Sultans</li>
+              <li>Striker USA</li>
+            </ul>
+            <p class="more">Plus many more over the years.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other sports -->
+    <section class="section" id="sports">
+      <div class="section-inner">
+        <h2>Other sports</h2>
+        <div class="section-body">
+          <ul class="sport-grid">
+            <li>
+              <h3>Football (soccer)</h3>
+              <p>A strong player who enjoys the speed and teamwork of the game.</p>
+            </li>
+            <li>
+              <h3>Badminton</h3>
+              <p>Quick footwork and fast reactions at the net.</p>
+            </li>
+            <li>
+              <h3>Table tennis</h3>
+              <p>Sharp reflexes and control of spin.</p>
+            </li>
+            <li>
+              <h3>Pool and snooker</h3>
+              <p>Patience, angles and precision, the same focus accounting needs.</p>
+            </li>
+            <li>
+              <h3>Archery</h3>
+              <p>A steady hand and complete concentration.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="section-inner">
+        <h2>Projects</h2>
+        <div class="section-body">
+          <dl class="ledger">
+            <div class="ledger-row">
+              <dt>Personal website (Lab 1)</dt>
+              <dd>
+                My first website for STEM205: a one-page site built with HTML, CSS and a little JavaScript, published on GitHub Pages.
+                <span class="project-links">
+                  <a href="https://9afiss.github.io/portfolio/">View site</a>
+                  <a href="https://github.com/9afiss/portfolio">View code</a>
+                </span>
+              </dd>
+              <dd class="tag">Done</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>This website (Lab 2)</dt>
+              <dd>
+                An expanded version of Lab 1, split into separate HTML, CSS and JavaScript files, with more detail, a cricket section, a language switcher and a working contact form.
+                <span class="project-links">
+                  <a href="https://github.com/9afiss/portfolio-lab2">View code</a>
+                </span>
+              </dd>
+              <dd class="tag">Done</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Goals, written as a step-by-step game plan -->
+    <section class="section" id="goals">
+      <div class="section-inner">
+        <h2>Goals</h2>
+        <div class="section-body">
+          <p class="lead">My game plan</p>
+          <ol class="game-plan">
+            <li>
+              <div>
+                <strong>Finish my degree</strong>
+                Complete my bachelor's degree in accounting at Pacific State University.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Gain real experience</strong>
+                Build hands-on skills through an accounting internship or entry-level role.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Become a CPA</strong>
+                Earn my Certified Public Accountant license, the top professional qualification in accounting.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Work in sports finance</strong>
+                Help sports teams and leagues manage their money, bringing my two passions together.
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="section-inner">
+        <h2>Contact</h2>
+        <div class="section-body">
+          <p>Want to talk about accounting, cricket or anything else? Send me a message.</p>
+
+          <!-- The form checks your details, then opens your email app (see script.js) -->
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="field">
+              <label for="contact-name">Your name</label>
+              <input id="contact-name" type="text" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="contact-email">Your email</label>
+              <input id="contact-email" type="email" autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" rows="5"></textarea>
+            </div>
+            <div>
+              <button class="button button-dark" type="submit">Write email</button>
+              <p class="form-status" id="form-status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <p class="or-line">Or email me directly:</p>
+          <a class="email" href="mailto:chynafisabdullah@gmail.com">chynafisabdullah@gmail.com</a>
+          <div>
+            <button class="button button-light" id="copy-email" type="button">Copy email address</button>
+            <p class="form-status" id="copy-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Nafis Abdullah Chowdhury. Built with HTML, CSS and JavaScript for STEM205 Lab 2.</p>
+  </footer>
+
+  <!-- Appears after you scroll down (see script.js) -->
+  <button class="back-to-top" id="back-to-top" type="button">Back to top</button>
+
+  <!-- Lab 2: the JavaScript now lives in its own file -->
+  <script src="script.js"></script>
+</body>
+</html>
