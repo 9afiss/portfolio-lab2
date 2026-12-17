@@ -1,0 +1,595 @@
+/* ==========================================================
+   style.css: all the design for Nafis's Lab 2 website
+   ========================================================== */
+
+/* ---------- Colors and fonts used across the whole page ---------- */
+:root {
+  --board: #173A2B;        /* cricket scoreboard green */
+  --board-deep: #0F2A1E;   /* darker green for panels */
+  --board-line: #2E5A46;   /* borders on dark green */
+  --board-label: #A9C2B4;  /* small text on dark green */
+  --board-text: #E4ECE7;   /* body text on dark green */
+  --ink: #1B211E;          /* main text color */
+  --muted: #56625B;        /* secondary text */
+  --rule: #CDD6D1;         /* ledger lines between rows */
+  --paper: #F2F5F3;        /* light green-grey panel */
+  --leather: #A3262A;      /* cricket-ball red, used for links */
+  --white: #FFFFFF;
+
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --text: "Source Serif 4", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-color: var(--leather);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+a:hover { color: var(--leather); }
+
+/* Visible outline when someone moves through the page with the keyboard */
+:focus-visible { outline: 3px solid var(--leather); outline-offset: 3px; }
+
+/* Text only screen readers can hear */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Top navigation bar ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--white);
+  border-bottom: 1px solid var(--rule);
+}
+
+.header-inner {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu-button {
+  display: none;
+  font-family: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--white);
+  border: 2px solid var(--ink);
+  padding: 0.25rem 0.9rem;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  font-size: 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+
+/* The link for the section you're reading gets a red underline */
+.nav-links a:hover,
+.nav-links a.active { border-bottom-color: var(--leather); }
+
+/* On smaller screens the links hide behind the Menu button */
+@media (max-width: 860px) {
+  .header-inner { gap: 0; }
+  .menu-button { display: inline-block; margin-left: auto; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.25rem 1.25rem 1rem;
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-links a {
+    display: block;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active { color: var(--leather); border-bottom-color: var(--rule); }
+}
+
+/* ---------- Hero: the scoreboard ---------- */
+.scoreboard {
+  background: var(--board);
+  color: var(--white);
+  padding: 4rem 1.25rem 4.5rem;
+}
+
+.scoreboard-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.scoreboard h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(3.5rem, 13vw, 7.5rem);
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
+  margin: 0 0 1.5rem;
+}
+
+.scoreboard h1 span { display: block; }
+
+.role-line {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  line-height: 1.1;
+  min-height: 1.1em;
+  margin: 0 0 0.5rem;
+}
+
+/* The changing words fade out and in */
+#rotating-role {
+  display: inline-block;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#rotating-role.fade { opacity: 0; transform: translateY(-0.3em); }
+
+.tagline {
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--board-text);
+  margin: 0 0 2.25rem;
+}
+
+/* The three score slots */
+.slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 40rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+  perspective: 600px;
+}
+
+.slot {
+  background: var(--board-deep);
+  border: 1px solid var(--board-line);
+  padding: 0.9rem 1rem 0.8rem;
+  animation: flip-in 0.6s ease-out both;
+}
+
+.slot:nth-child(2) { animation-delay: 0.15s; }
+.slot:nth-child(3) { animation-delay: 0.3s; }
+
+.slot-value {
+  display: block;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.slot-label {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--board-label);
+}
+
+/* Slots flip down like a scoreboard when the page loads */
+@keyframes flip-in {
+  from { transform: rotateX(-90deg); opacity: 0; }
+  to   { transform: rotateX(0); opacity: 1; }
+}
+
+/* ---------- Buttons ---------- */
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  font-family: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--white);
+  cursor: pointer;
+}
+
+.button-solid { background: var(--white); color: var(--board); }
+.button-solid:hover { background: var(--board-text); color: var(--board); }
+.button-outline { background: transparent; color: var(--white); }
+.button-outline:hover { background: var(--board-deep); color: var(--white); }
+.button-dark { background: var(--board); color: var(--white); border-color: var(--board); }
+.button-dark:hover { background: var(--board-deep); }
+.button-light { background: var(--white); color: var(--board); border-color: var(--board); }
+.button-light:hover { background: var(--paper); }
+.scoreboard :focus-visible { outline-color: var(--white); }
+
+/* ---------- Page sections ---------- */
+section { scroll-margin-top: 4rem; }
+
+.section {
+  padding: 4.5rem 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.section h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 2.75rem;
+  line-height: 1;
+  margin: 0;
+}
+
+.section-body { max-width: 65ch; }
+.section-body p { margin: 0 0 1.1rem; }
+
+.lead { font-size: 1.3rem; line-height: 1.5; }
+
+/* On wider screens, heading on the left and content on the right */
+@media (min-width: 800px) {
+  .section-inner { grid-template-columns: 15rem 1fr; gap: 2rem; }
+}
+
+/* ---------- Language switcher ---------- */
+.greeting {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--paper);
+  border-left: 4px solid var(--board);
+}
+
+.greeting h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  margin: 0 0 1rem;
+}
+
+.greeting-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+
+.lang-button {
+  font-family: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.35rem 0.9rem;
+  color: var(--board);
+  background: var(--white);
+  border: 2px solid var(--board);
+  cursor: pointer;
+}
+
+/* The selected language button is filled in */
+.lang-button[aria-pressed="true"] { background: var(--board); color: var(--white); }
+
+.section-body .greeting-text {
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.4;
+  min-height: 1.4em;
+  margin: 0;
+}
+
+/* ---------- Ledger rows (Education, Skills, Projects) ---------- */
+.ledger { margin: 0 0 2.5rem; }
+.ledger:last-child { margin-bottom: 0; }
+
+.ledger-title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  margin: 0 0 0.75rem;
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger-row:first-child { border-top: 1px solid var(--rule); }
+
+/* Double line under the last row, like the total in an accounting ledger */
+.ledger-row:last-child { border-bottom: 3px double var(--ink); }
+
+.ledger dt { font-weight: 600; }
+.ledger dd { margin: 0; color: var(--muted); }
+
+.ledger .tag {
+  justify-self: start;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--board);
+  border: 1px solid var(--board);
+  padding: 0 0.5rem;
+  white-space: nowrap;
+}
+
+.ledger .tag-learning { color: var(--leather); border-color: var(--leather); }
+
+@media (min-width: 600px) {
+  .ledger-row { grid-template-columns: 12rem 1fr auto; gap: 1.5rem; align-items: baseline; }
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 0.4rem;
+  font-weight: 600;
+}
+
+/* ---------- Cricket (dark section) ---------- */
+.section-dark {
+  background: var(--board);
+  color: var(--white);
+  border-top: none;
+}
+
+.section-dark .role {
+  font-style: italic;
+  color: var(--board-label);
+  margin: 0.4rem 0 0;
+}
+
+.cricket-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .cricket-body { grid-template-columns: 1fr 20rem; align-items: start; }
+}
+
+.cricket-text p { color: var(--board-text); margin: 0 0 1.25rem; max-width: 55ch; }
+
+.cricket-text .callout {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.05;
+  color: var(--white);
+  margin-top: 1.75rem;
+}
+
+.team-sheet {
+  background: var(--board-deep);
+  border: 1px solid var(--board-line);
+  padding: 1.25rem 1.5rem;
+}
+
+.team-sheet h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--board-label);
+  margin: 0 0 0.5rem;
+}
+
+.team-sheet ul { list-style: none; margin: 0; padding: 0; }
+
+.team-sheet li {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--board-line);
+}
+
+.team-sheet .more { font-size: 0.95rem; color: var(--board-label); margin: 0.75rem 0 0; }
+
+/* ---------- Other sports ---------- */
+.sport-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.75rem 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sport-grid li { border-top: 3px solid var(--leather); padding-top: 0.75rem; }
+
+.sport-grid h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  margin: 0 0 0.3rem;
+}
+
+.section-body .sport-grid p { margin: 0; color: var(--muted); }
+
+/* ---------- Goals: numbered game plan ---------- */
+.game-plan {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+}
+
+.game-plan li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.game-plan li:first-child { border-top: 1px solid var(--rule); }
+
+.game-plan li::before {
+  content: counter(step);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--leather);
+}
+
+.game-plan strong { display: block; }
+
+/* ---------- Contact form ---------- */
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 34rem;
+  margin-top: 1.5rem;
+}
+
+.field label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+
+.field input,
+.field textarea {
+  width: 100%;
+  font-family: var(--text);
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid #8E9C94;
+  padding: 0.65rem 0.75rem;
+}
+
+.field textarea { min-height: 8rem; resize: vertical; }
+
+.section-body .form-status {
+  min-height: 1.7em;
+  margin: 0.5rem 0 0;
+  font-weight: 600;
+  color: var(--board);
+}
+
+.section-body .or-line { margin: 2.5rem 0 0.5rem; color: var(--muted); }
+
+.email {
+  display: inline-block;
+  font-size: clamp(1.15rem, 4.5vw, 1.6rem);
+  font-weight: 600;
+  word-break: break-all;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Back to top button ---------- */
+.back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 20;
+  font-family: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--white);
+  background: var(--board);
+  border: 2px solid var(--white);
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(15, 42, 30, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.5rem);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.back-to-top.show { opacity: 1; visibility: visible; transform: none; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--board);
+  color: var(--board-text);
+  padding: 1.75rem 1.25rem 4.5rem;
+  font-size: 0.95rem;
+}
+
+.site-footer p { max-width: 1100px; margin: 0 auto; }
+
+/* ---------- Small phones ---------- */
+@media (max-width: 520px) {
+  .scoreboard { padding-top: 2.5rem; }
+  .slots { gap: 0.5rem; }
+  .slot { padding: 0.7rem 0.6rem 0.6rem; }
+  .slot-label { font-size: 0.8rem; }
+  .greeting { padding: 1.25rem; }
+}
+
+/* Turn off movement for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .slot { animation: none; }
+  #rotating-role,
+  .back-to-top { transition: none; }
+}
